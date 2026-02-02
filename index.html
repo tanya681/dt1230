@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body{
+  margin:0;
+  background:pink;
+  font-family: Arial, sans-serif;
+  text-align:center;
+}
+
+.page{ display:none; padding:25px; }
+.active{ display:block; }
+
+img{
+  width:250px;
+  border-radius:20px;
+  margin:15px;
+}
+
+button{
+  padding:12px 25px;
+  font-size:17px;
+  margin:8px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.yes{ background:red; color:white; }
+.no{ position:absolute; background:white; }
+
+.options button{
+  display:block;
+  margin:10px auto;
+}
+
+.gallery img{ width:160px; }
+
+video{
+  width:300px;
+  border-radius:20px;
+}
+
+.letter{
+  max-height:60vh;
+  overflow-y:auto;
+  padding:15px;
+  background:#ffe6ee;
+  border-radius:15px;
+  text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <img src="pic1.jpg">
+  <h1>Will you be mine always? 💖</h1>
+  <button class="yes" onclick="go(2)">YES ❤️</button>
+  <button class="no" id="noBtn" onmouseover="moveNo()">NO 💔</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <img src="pic2.jpg">
+  <h1>Hehee 💃🎉</h1>
+  <h2>I love you soo much 😘</h2>
+  <button class="yes" onclick="go(3)">Next ❤️</button>
+</div>
+
+<!-- GIFTS -->
+<div class="page" id="p3">
+  <h1>Choose your gifts 🎁</h1>
+  <button onclick="go(4)">Gift 1</button>
+  <button onclick="go(20)">Gift 2</button>
+  <button onclick="go(30)">Gift 3</button>
+  <br><br>
+  <button class="yes" onclick="go(99)">Finish ❤️</button>
+</div>
+
+<!-- GIFT 1 Q1 -->
+<div class="page" id="p4">
+  <h2>Q1: Will you be always able to handle my gussa? 😡</h2>
+  <div class="options">
+    <button onclick="correct(5)">Absolutely yes</button>
+    <button onclick="wrong()">I will try my best</button>
+    <button onclick="wrong()">No</button>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="page" id="p5">
+  <h2>Q2: Will you get angry when I am naraz?</h2>
+  <div class="options">
+    <button onclick="correct(6)">No, never</button>
+    <button onclick="wrong()">Yes, ajata h gussa mujhe bhi</button>
+    <button onclick="wrong()">I will try not to</button>
+  </div>
+  <button onclick="go(4)">⬅ Back</button>
+</div>
+
+<!-- Q3 -->
+<div class="page" id="p6">
+  <h2>Q3: Why do you love me soo much?</h2>
+  <div class="options">
+    <button onclick="correct(7)">Because tu bhot pyari h</button>
+    <button onclick="wrong()">Because m bhot achha hu</button>
+  </div>
+  <button onclick="go(5)">⬅ Back</button>
+</div>
+
+<!-- Q4 -->
+<div class="page" id="p7">
+  <h2>Q4: Where do you want to spend the rest of your life?</h2>
+  <div class="options">
+    <button onclick="correct(8)">In your heart ❤️</button>
+    <button onclick="wrong()">Paris</button>
+    <button onclick="wrong()">Manali</button>
+  </div>
+  <button onclick="go(6)">⬅ Back</button>
+</div>
+
+<!-- GIFT 1 VIDEO -->
+<div class="page" id="p8">
+  <h1>Yayaa gift 1 finishhh 🎉</h1>
+  <video src="gift1.mp4" autoplay muted playsinline></video>
+  <br><br>
+  <button onclick="go(3)">Back to gifts</button>
+</div>
+
+<!-- GIFT 2 LETTER -->
+<div class="page" id="p20">
+  <h2>A letter for you 💌</h2>
+  <div class="letter">
+Can’t put into words how grateful I am to have you in my life.  
+Konse achhe karam kre hoge hum dono n ki bhagwan n hume ek dusre se milwadia.  
+
+The way you came in my life was beyond my imagination, years passed, soo many things happened but what stayed always is love between us and yes i can proudly say that i am proud of you, i am proud of my decision jo 2019 m lia tha uspe bhi and jo 2025 m lia uspe bhi.  
+
+I never listened to my friends in 2019, neither i listened to my family in 2025 because i know well where my heart belongs and who can handle my love and anger whole life with utmost care.  
+
+I was just thinking we never celebrated valentines day, yes obviously it’s kind of cringe.  
+But then i thought we celebrate mother’s day, father’s day then why not a day for love.  
+
+But then i also realised ki actually love toh hum har roz hi celebrate krte h na,  
+jb hum baat krte h, jb hum gussa krte h, jb hum ek dusre ko miss krte h,  
+pyaar ka toh koi specific day hona hi nhi chahiye usko toh har din celebrate krna chahiye jo hum actually krte bhi h 🧿  
+
+I love you a lot and i hope we celebrate our love everyday as we do  
+and ab bs sb aise hi rhe humare bich 😘
+  </div>
+  <button onclick="go(3)">Back to gifts</button>
+</div>
+
+<!-- GIFT 3 -->
+<div class="page" id="p30">
+  <h2>Look at this cutie 🥰</h2>
+  <div class="gallery">
+    <img src="pic4.jpg"><img src="pic5.jpg"><img src="pic6.jpg"><br>
+    <img src="pic7.jpg"><img src="pic8.jpg"><img src="pic9.jpg">
+  </div>
+  <button onclick="go(3)">Back to gifts</button>
+</div>
+
+<!-- FINAL VIDEO -->
+<div class="page" id="p99">
+  <h3>🔊 Tap video to hear sound</h3>
+  <video id="finalVideo" src="final.mp4" autoplay muted controls playsinline></video>
+  <h3>I love you more than ever ❤️</h3>
+  <h4>Thank you for everything</h4>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+
+function moveNo(){
+  let x=Math.random()*(window.innerWidth-100);
+  let y=Math.random()*(window.innerHeight-100);
+  let b=document.getElementById("noBtn");
+  b.style.left=x+"px";
+  b.style.top=y+"px";
+}
+
+function correct(next){
+  alert("Yayaa very good 😍");
+  go(next);
+}
+
+function wrong(){
+  alert("Please try again 😡");
+}
+</script>
+
+</body>
+</html>
